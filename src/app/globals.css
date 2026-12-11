@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #080a0f;
+  --bg-secondary: #0e1119;
+  --bg-elevated: #141925;
+  --text-primary: #f2f5fa;
+  --text-secondary: #929bad;
+  --accent-blue: #6c8cff;
+  --accent-cyan: #43d9d0;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-active: rgba(108, 140, 255, 0.42);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 3px;
+  }
+}
+
+/* Scrollspy navigation highlight (paired with aria-current="true") */
+.scrollspy-nav a.target-current,
+.scrollspy-nav a[aria-current="true"] {
+  color: var(--text-primary);
+  border-color: rgba(67, 217, 208, 0.45);
+  background-color: rgba(108, 140, 255, 0.12);
+}
+
+/* Native modal dialog backdrop scroll containment (MWG guide) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(4, 6, 10, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+/* Subtle cosmic grid */
+.universe-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Accessible visually hidden utility */
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Subtle orbital rotation opted in only when motion is allowed */
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-spin-slow {
+    animation: orbitSpin 68s linear infinite;
+  }
+  .orbit-spin-reverse {
+    animation: orbitSpin 92s linear infinite reverse;
+  }
+  .pulse-beacon {
+    animation: pulseBeacon 3.4s ease-in-out infinite;
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseBeacon {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+/* Form validation feedback only after user interaction (MWG guide) */
+.field-control:user-invalid {
+  border-color: rgba(248, 113, 113, 0.7);
+}
+
+/* Print styles for /resume */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
